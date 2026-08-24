@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --aurum-bg: #0b1020;
+  --aurum-bg-raised: #0e1526;
+  --aurum-surface: #121a2b;
+  --aurum-surface-2: #172034;
+  --aurum-border: #232e47;
+  --aurum-border-soft: #1a2338;
+  --aurum-text: #e8eef8;
+  --aurum-text-dim: #93a0bd;
+  --aurum-text-faint: #5d6a8a;
+  --aurum-cyan: #3dd6d0;
+  --aurum-cyan-dim: #2a9d98;
+  --aurum-amber: #f2b84b;
+  --aurum-red: #ef6262;
+  --aurum-green: #59c58a;
+  --aurum-violet: #8b7ff2;
+}
+
+@theme inline {
+  --color-bg: var(--aurum-bg);
+  --color-bg-raised: var(--aurum-bg-raised);
+  --color-surface: var(--aurum-surface);
+  --color-surface-2: var(--aurum-surface-2);
+  --color-border: var(--aurum-border);
+  --color-border-soft: var(--aurum-border-soft);
+  --color-text: var(--aurum-text);
+  --color-text-dim: var(--aurum-text-dim);
+  --color-text-faint: var(--aurum-text-faint);
+  --color-cyan: var(--aurum-cyan);
+  --color-cyan-dim: var(--aurum-cyan-dim);
+  --color-amber: var(--aurum-amber);
+  --color-red: var(--aurum-red);
+  --color-green: var(--aurum-green);
+  --color-violet: var(--aurum-violet);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* {
+  border-color: var(--aurum-border);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--aurum-bg);
+  color: var(--aurum-text);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(61, 214, 208, 0.28);
+  color: #fff;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--aurum-border);
+  border-radius: 999px;
+  border: 2px solid var(--aurum-bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--aurum-cyan-dim); }
+
+/* Background texture: faint schematic grid + radial vignette, used on command surfaces */
+.bg-command {
+  background-color: var(--aurum-bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(61, 214, 208, 0.09), transparent 60%),
+    linear-gradient(rgba(232, 238, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 238, 248, 0.035) 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+  background-position: center, center, center;
+}
+
+.bg-noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-mono-tab { font-variant-numeric: tabular-nums; }
+
+/* Signature: evidence trace — animated dashed connector used when a citation chip is active */
+@keyframes trace-dash {
+  to { stroke-dashoffset: -40; }
+}
+.evidence-trace {
+  stroke-dasharray: 4 5;
+  animation: trace-dash 1.1s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  animation: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.scan-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.scan-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(61, 214, 208, 0.08), transparent);
+  animation: scan-sweep 3.2s ease-in-out infinite;
+}
+
+@keyframes blink-caret {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret-blink { animation: blink-caret 1s steps(1) infinite; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+.grain-card {
+  background: linear-gradient(180deg, var(--aurum-surface), var(--aurum-surface-2));
+}
+
+.text-glow-cyan { text-shadow: 0 0 24px rgba(61, 214, 208, 0.35); }
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
